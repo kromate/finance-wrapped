@@ -1,0 +1,8 @@
+@import url('./variables.css');
+@import url('./global.css');
+@import url('./components.css');
+
+
+html {
+    scroll-behavior: smooth;
+}
