@@ -38,12 +38,12 @@ defineProps({
 	}
 })
 
-function hexToRgba(hex, alpha = 1) {
+function hexToRgba(hex: string, alpha = 1) {
   // Remove the hash at the start if it's there
   hex = hex.replace(/^#/, '')
 
   if (hex.length === 3) {
-    hex = hex.split('').map((char) => char + char).join('')
+    hex = hex.split('').map((char: string) => char + char).join('')
   }
 
   const r = parseInt(hex.substring(0, 2), 16)

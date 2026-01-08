@@ -38,7 +38,7 @@
 			:class="{ 'bg-primary-800 bg-opacity-50': isOverDropZone }"
 			class="flex items-center rounded-lg py-6 lg:py-2 2xl:py-4 px-[69.5px] space-y-4 justify-center relative w-full md:min-w-[342px] flex-col border border-primary-900 bg-[linear-gradient(113.62deg,_rgba(246,245,255,0.162)_9.52%,_rgba(255,255,255,0)_148.23%)]">
 			<button
-				class="btn-primary !font-normal block px-4 py-2 text-sm border border-white"
+				class="btn-primary !font-normal block px-4 py-2 text-sm border border-gray-400"
 				@click="open()">
 				Upload File
 			</button>
@@ -98,7 +98,7 @@ const maxFileSize = 1024 * 1024 * 10 // 10MB
 function onDrop(filesData: FileList | File[] | null) {
     if (filesData !== null) {
         const data = filesData[0]
-        if (data.size > maxFileSize) {
+        if (data && data?.size > maxFileSize) {
             maxFileExceeded.value = true
         } else {
             file.value = data

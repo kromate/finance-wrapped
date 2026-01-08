@@ -13,7 +13,7 @@ export const parseEcobankStatement = (text: string): BankStatement => {
 
     return {
         bank: 'Ecobank',
-        accountHolder: summary.accountHolder,
+        accountHolder: summary.accountHolder ?? 'Unknown',
         accountNumber: summary.accountNumber,
         period: summary.period,
         openingBalance: summary.openingBalance,
@@ -33,15 +33,15 @@ const extractSummary = (text: string) => {
 
     const parseVal = (regex: RegExp) => {
         const match = text.match(regex)
-        return match ? parseFloat(match[1].replace(/,/g, '')) : 0.0
+        return match && match[1] ? parseFloat(match[1].replace(/,/g, '')) : 0.0
     }
 
     return {
-        accountHolder: nameMatch ? nameMatch[1].trim() : 'Unknown',
+        accountHolder: nameMatch ? nameMatch[1]?.trim() : 'Unknown',
         accountNumber: accNumMatch ? accNumMatch[1] : 'Unknown',
         period: {
-            start: periodMatch ? new Date(periodMatch[1]) : new Date(),
-            end: periodMatch ? new Date(periodMatch[2].replace(/\s+/g, '')) : new Date()
+            start: periodMatch ? new Date(periodMatch[1]?? "") : new Date(),
+            end: periodMatch ? new Date(periodMatch[2]?.replace(/\s+/g, '') ?? "") : new Date()
         },
         openingBalance: parseVal(/Opening Balance:\s*([\d,]+\.\d{2})/i),
         totalDebits: parseVal(/Total Debit\s*:\s*([\d,]+\.\d{2})/i),
@@ -61,10 +61,10 @@ export const extractTransactions = (text: string, initialBalance: number): Trans
     for (const match of matches) {
         try {
             const transDate = match[1]
-            const description = match[2].trim()
-            const debitVal = parseFloat(match[4].replace(/,/g, ''))
-            const creditVal = parseFloat(match[5].replace(/,/g, ''))
-            const balanceVal = parseFloat(match[6].replace(/,/g, ''))
+            const description = match[2]?.trim()
+            const debitVal = parseFloat(match[4]?.replace(/,/g, '') ?? '0.0')
+            const creditVal = parseFloat(match[5]?.replace(/,/g, '') ?? '0.0')
+            const balanceVal = parseFloat(match[6]?.replace(/,/g, '') ?? '0.0')
 
             let type: TransactionType = 'debit'
             let amount = 0
@@ -77,15 +77,15 @@ export const extractTransactions = (text: string, initialBalance: number): Trans
                 amount = debitVal
             }
 
-            if (description.toUpperCase() === 'OPENING BALANCE' || (debitVal === 0 && creditVal === 0)) continue
+            if (description?.toUpperCase() === 'OPENING BALANCE' || (debitVal === 0 && creditVal === 0)) continue
 
             transactions.push({
-                date: new Date(transDate),
-                description,
+                date: new Date(transDate ?? " "),
+                description : description ?? 'No Description',
                 amount,
                 type,
                 balance: balanceVal,
-                category: categorizeTransaction(description, type),
+                category: categorizeTransaction(description ?? 'No Description', type),
                 reference: 'N/A'
             })
 

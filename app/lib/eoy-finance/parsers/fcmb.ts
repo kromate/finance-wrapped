@@ -49,7 +49,7 @@ const extractSummary = (text: string) => {
 
     const parseVal = (regex: RegExp) => {
         const match = text.match(regex)
-        return match ? parseFloat(match[1].replace(/,/g, '')) : 0.0
+        return match ? parseFloat(match[1]?.replace(/,/g, '')) : 0.0
     }
 
     // Financials

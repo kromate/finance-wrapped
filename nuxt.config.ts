@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import appMetaConfig from './app.meta.config'
+
 export default defineNuxtConfig({
+  app: appMetaConfig,
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   
@@ -20,16 +23,7 @@ export default defineNuxtConfig({
   
   // Tailwind CSS
   tailwindcss: {
-    cssPath: '~/assets/css/main.css',
+    cssPath: '~/assets/css/tailwind.css',
     configPath: 'tailwind.config.js'
-  },
-  app:{
-    head: {
-      link: [
-        { rel: 'icon', type: 'image/png', href: '/og.png' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap', }
-      ]}
   }
 })
