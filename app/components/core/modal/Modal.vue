@@ -28,7 +28,7 @@
 							<X
 								v-if="!noClose"
 								name="close"
-								class="text-black w-5 cursor-pointer rounded-md flex-shrink-0"
+								class="text-dark w-5 cursor-pointer rounded-md flex-shrink-0"
 								@click="closeModal"
 							/>
 						</slot>
@@ -59,7 +59,7 @@
 								<X
 									v-if="!noClose"
 									name="close"
-									class="text-black w-5 cursor-pointer rounded-md flex-shrink-0"
+									class="text-dark w-5 cursor-pointer rounded-md flex-shrink-0"
 									@click="closeModal"
 								/>
 							</slot>
@@ -212,7 +212,7 @@ const handleAfterLeave = () => {
 	}
 
 	.sidebar-content{
-		@apply bg-white h-full overflow-y-auto p-4 pb-32 rounded-xl;
+		@apply bg-light h-full overflow-y-auto p-4 pb-32 rounded-xl;
 		padding-bottom: calc(8rem + env(safe-area-inset-bottom));
 
 		@media screen and (max-width: 640px) {
@@ -227,7 +227,7 @@ const handleAfterLeave = () => {
 	}
 }
     .bottombar {
-        @apply bg-white rounded-t-2xl flex flex-col gap-2 sm:hidden fixed inset-x-0 bottom-0 w-full border border-black p-4 pb-0 pt-6;
+        @apply bg-light rounded-t-2xl flex flex-col gap-2 sm:hidden fixed inset-x-0 bottom-0 w-full border border-dark p-4 pb-0 pt-6;
         bottom: env(safe-area-inset-bottom);
         padding-bottom: calc(env(safe-area-inset-bottom));
     }

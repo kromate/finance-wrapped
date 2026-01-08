@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 
-import { modal } from '~/composables/core/modal'
+import { modal } from '@/composables/core/modal'
 
 const { stack, modals, payloads } = modal
 

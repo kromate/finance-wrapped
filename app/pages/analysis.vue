@@ -114,12 +114,12 @@ import {
     VolumeOff
 } from 'lucide-vue-next'
 import { motion, AnimatePresence } from 'motion-v'
-import { useMediaControls, useDocumentVisibility } from '@vueuse/core'
+import { useDocumentVisibility, useMediaControls } from '@vueuse/core'
 import { onMounted, useTemplateRef } from 'vue'
 import { toBlob } from 'html-to-image'
-import AnalysisCard from '~/components/expense-tracker/bank-statement/AnalysisCard.vue'
 import { useEoyFinance } from '~/composables/apps/eoy-finance/useEoyFinance'
-import EOYBackground from '~/components/expense-tracker/bank-statement/EOYBackground.vue'
+import AnalysisCard from '~/components/base/AnalysisCard.vue'
+import EOYBackground from '~/components/base/EOYBackground.vue'
 
 const screenshotRef = ref<HTMLElement | null>(null)
 const isProcessing = ref(false)

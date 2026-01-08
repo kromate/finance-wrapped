@@ -22,7 +22,7 @@ export type TransactionCategory =
     | 'savings'
     | 'savings_internal' // Internal pocket movements (Kuda save, spend and save, etc.)
     | 'subscriptions'
-    | 'airtime'
+    | 'airtime_data'
     | 'betting'
     | 'other'
 
